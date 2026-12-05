@@ -130,8 +130,14 @@ def quand_vague_commence(numero):
 #   numero : le numéro de la vague     vie : la vie qui reste au serveur
 #   on renvoie les crédits de bonus (0 = pas de bonus)
 def quand_vague_finie(numero, vie):
-    bonus = 0
-    return bonus
+    if vie == vie_serveur:
+        bonus = 30
+    elif vie >= 10:
+        bonus = 15
+    else:
+        bonus = 0
+    return bonus 
+
 
 
 # =============================================================================
@@ -178,7 +184,7 @@ creer_defense("ids", nom="Sonde IDS",
     couleur="blanc", forme="antenne")
 
 creer_amelioration("ids", "A", nom="Sonde rapide", prix=50, cadence=1)
-creer_amelioration("ids", "A", nom="Sonde Longue Portée", prix=45, portee=60)
+creer_amelioration("ids", "B", nom="Sonde Longue Portée", prix=45, portee=60)
 #
 # Les améliorations de ta défense : deux voies, "A" et "B" ; le joueur en choisit une, sur 2 niveaux
 #   creer_amelioration("identifiant de ta défense", "A", nom="...", prix=..., degats=...)
