@@ -173,6 +173,9 @@ def vague(numero):
 #                 ralentissement=..., couleur="...", forme="...")
 #   formes : "bouclier" "viseur" "pot" "sablier" "antenne" "tourelle"
 #   ralentissement est facultatif (0 = ne ralentit pas)
+creer_defense("ids", nom="Sonde IDS",
+    prix=60, degats=15, portee=180, cadence=2,
+    couleur="blanc", forme="antenne")
 #
 # Les améliorations de ta défense : deux voies, "A" et "B" ; le joueur en choisit une, sur 2 niveaux
 #   creer_amelioration("identifiant de ta défense", "A", nom="...", prix=..., degats=...)
