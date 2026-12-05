@@ -176,6 +176,9 @@ def vague(numero):
 creer_defense("ids", nom="Sonde IDS",
     prix=60, degats=15, portee=180, cadence=2,
     couleur="blanc", forme="antenne")
+
+creer_amelioration("ids", "A", nom="Sonde rapide", prix=50, cadence=1)
+creer_amelioration("ids", "A", nom="Sonde Longue Portée", prix=45, portee=60)
 #
 # Les améliorations de ta défense : deux voies, "A" et "B" ; le joueur en choisit une, sur 2 niveaux
 #   creer_amelioration("identifiant de ta défense", "A", nom="...", prix=..., degats=...)
