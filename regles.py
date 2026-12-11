@@ -109,6 +109,8 @@ def quand_paquet_touche(defense, paquet, degats):
         degats = degats * 2
     elif defense == "firewall" and paquet == "virus":
         degats = degats / 2
+    elif defense == "firewall" and paquet == "chiffre":
+        degats = 0
     return degats
 
 
@@ -158,6 +160,8 @@ def vague(numero):
         pause(2)
         for i in range(numero - 3):
             envoyer("virus")
+    if numero >= 6:
+        envoyer("chiffre")
     if numero == nombre_vagues:
         pause(3)
         afficher("Alerte : rançongiciel détecté !")
@@ -185,6 +189,11 @@ creer_defense("ids", nom="Sonde IDS",
 
 creer_amelioration("ids", "A", nom="Sonde rapide", prix=50, cadence=1)
 creer_amelioration("ids", "B", nom="Sonde Longue Portée", prix=45, portee=60)
+
+creer_paquet("chiffre", nom="Paquet chiffré",
+    vie=80, vitesse=90, attaque=4, recompense=12,
+    couleur="rose", forme="cadenas")
+
 #
 # Les améliorations de ta défense : deux voies, "A" et "B" ; le joueur en choisit une, sur 2 niveaux
 #   creer_amelioration("identifiant de ta défense", "A", nom="...", prix=..., degats=...)
