@@ -43,7 +43,7 @@ delai_entre_paquets = 0.8   # secondes entre deux paquets d'une vague
 spam_vie = 30
 spam_vitesse = 130
 spam_attaque = 3
-spam_recompense = 10
+spam_recompense = 4
 spam_couleur = "jaune"
 
 ver_vie = 45
@@ -176,7 +176,7 @@ def vague(numero):
         while budget >= 20:
             envoyer("virus")
             budget = budget - 20
-    if numero % 5 != 0:
+    if numero % 5 == 0:
         pause(1)
         afficher("Alerte : rançongiciel détecté !")
         envoyer("rancongiciel")
@@ -197,9 +197,9 @@ def vague(numero):
 #                 ralentissement=..., couleur="...", forme="...")
 #   formes : "bouclier" "viseur" "pot" "sablier" "antenne" "tourelle"
 #   ralentissement est facultatif (0 = ne ralentit pas)
-creer_defense("ids", nom="Tank",
-    prix=60, degats=1500, portee=250, cadence=0.5,
-    couleur="rouge", forme="tourelle")
+creer_defense("ids", nom="Sonde IDS",
+    prix=70, degats=10, portee=150, cadence=2,
+    couleur="blanc", forme="antenne")
 
 creer_amelioration("ids", "A", nom="Balles Explosives", prix=200, cadence=1)
 creer_amelioration("ids", "B", nom="Longue Portée", prix=450, portee=500)
