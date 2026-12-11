@@ -28,11 +28,11 @@ from engine import envoyer, pause, afficher, creer_paquet, creer_defense, creer_
 
 # --- La partie ---
 plein_ecran = True          # True : le jeu s'ouvre en plein écran ; False : dans une fenêtre
-credits_depart = 200        # crédits pour acheter tes premières défenses
-vie_serveur = 30            # si elle tombe à 0, le serveur est compromis
+credits_depart = 200000        # crédits pour acheter tes premières défenses
+vie_serveur = 3000            # si elle tombe à 0, le serveur est compromis
 nombre_vagues = 0          # vagues à tenir pour gagner (0 = mode survie : vagues sans fin, record à battre)
 difficulte = "normal"       # "facile", "normal", "difficile" ou "tres difficile" (un record pour chaque niveau)
-survie_renfort = 15         # mode survie : % de vie gagné par les paquets à chaque vague
+survie_renfort = 10         # mode survie : % de vie gagné par les paquets à chaque vague
 delai_entre_paquets = 0.8   # secondes entre deux paquets d'une vague
 
 # --- Les paquets malveillants ---
@@ -42,8 +42,8 @@ delai_entre_paquets = 0.8   # secondes entre deux paquets d'une vague
 
 spam_vie = 30
 spam_vitesse = 130
-spam_attaque = 1
-spam_recompense = 4
+spam_attaque = 3
+spam_recompense = 10
 spam_couleur = "jaune"
 
 ver_vie = 45
@@ -52,13 +52,13 @@ ver_attaque = 2
 ver_recompense = 5
 ver_couleur = "vert"
 
-virus_vie = 120
+virus_vie = 100
 virus_vitesse = 70
 virus_attaque = 3
 virus_recompense = 10
 virus_couleur = "rouge"
 
-rancongiciel_vie = 600
+rancongiciel_vie = 50000
 rancongiciel_vitesse = 45
 rancongiciel_attaque = 10
 rancongiciel_recompense = 60
@@ -71,15 +71,15 @@ rancongiciel_couleur = "violet"
 # honeypot : un leurre qui attire les paquets et les retient (il les ralentit)
 
 firewall_prix = 55
-firewall_degats = 10
-firewall_portee = 140
+firewall_degats = 100
+firewall_portee = 1400
 firewall_cadence = 1.5
 firewall_couleur = "orange"
 
-antivirus_prix = 90
-antivirus_degats = 50
-antivirus_portee = 170
-antivirus_cadence = 0.6
+antivirus_prix = 10
+antivirus_degats = 5000
+antivirus_portee = 1700
+antivirus_cadence = 0.5
 antivirus_couleur = "cyan"
 
 honeypot_prix = 45
@@ -176,8 +176,8 @@ def vague(numero):
         while budget >= 20:
             envoyer("virus")
             budget = budget - 20
-    if numero % 5 == 0:
-        pause(3)
+    if numero % 5 != 0:
+        pause(1)
         afficher("Alerte : rançongiciel détecté !")
         envoyer("rancongiciel")
 
@@ -197,12 +197,12 @@ def vague(numero):
 #                 ralentissement=..., couleur="...", forme="...")
 #   formes : "bouclier" "viseur" "pot" "sablier" "antenne" "tourelle"
 #   ralentissement est facultatif (0 = ne ralentit pas)
-creer_defense("ids", nom="Sonde IDS",
-    prix=60, degats=15, portee=180, cadence=2,
-    couleur="blanc", forme="antenne")
+creer_defense("ids", nom="Tank",
+    prix=60, degats=1500, portee=250, cadence=0.5,
+    couleur="rouge", forme="tourelle")
 
-creer_amelioration("ids", "A", nom="Sonde rapide", prix=50, cadence=1)
-creer_amelioration("ids", "B", nom="Sonde Longue Portée", prix=45, portee=60)
+creer_amelioration("ids", "A", nom="Balles Explosives", prix=200, cadence=1)
+creer_amelioration("ids", "B", nom="Longue Portée", prix=450, portee=500)
 
 creer_paquet("chiffre", nom="Paquet chiffré",
     vie=80, vitesse=90, attaque=4, recompense=12,
